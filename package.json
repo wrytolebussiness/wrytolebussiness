@@ -1,0 +1,15 @@
+{
+  "name": "wrytole-business-hub-cloudflare",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:create": "wrangler d1 create wrytole-business-db",
+    "db:migrate": "wrangler d1 migrations apply wrytole-business-db --remote"
+  },
+  "devDependencies": {
+    "wrangler": "^4.54.0"
+  }
+}

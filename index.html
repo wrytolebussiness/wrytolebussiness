@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f8fc"><meta name="description" content="Discover businesses, products, services and jobs. Advertise with Wrytole Business Hub.">
+<title>Wrytole Business Hub — Discover. Advertise. Connect.</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/" aria-label="Wrytole Business Hub"><span class="brand-icon">W</span><span><b>Wrytole</b> Business Hub<small>Discover · Advertise · Connect</small></span></a>
+  <nav class="desktop-links"><a href="#feed">Explore</a><a href="#categories">Categories</a><a href="#jobs">Jobs</a></nav>
+  <div class="top-actions"><button class="btn btn-soft" id="accountBtn">Log in</button><button class="btn btn-primary desktop-post" id="headerPost">＋ Post</button></div>
+</header>
+<main>
+<section class="hero">
+ <div class="hero-copy"><span class="eyebrow"><i></i> YOUR MARKETPLACE. YOUR OPPORTUNITIES.</span>
+ <h1>Discover more.<br><em>Get discovered.</em></h1>
+ <p>Explore businesses, products, services and job opportunities shared by people and businesses.</p>
+ <div class="hero-buttons"><button class="btn btn-primary btn-lg" id="heroPost">Create a post <span>↗</span></button><a class="btn btn-outline btn-lg" href="#feed">Explore the hub</a></div>
+ <div class="hero-trust"><span>✓ Free to browse</span><span>✓ Free to join</span><span>✓ Direct contact</span></div>
+ </div>
+ <div class="hero-visual" aria-hidden="true"><div class="visual-orbit"></div><div class="visual-tile tile-one"><span>✦</span><b>Grow your reach</b><small>Connect with customers</small></div><div class="visual-tile tile-two"><span>↗</span><b>New opportunities</b><small>Discover what's next</small></div><div class="visual-stamp">WBH</div></div>
+</section>
+<section class="search-area">
+ <div class="search-box"><div class="search-field"><span>⌕</span><input id="searchInput" type="search" placeholder="Search products, businesses, services or jobs"></div>
+ <select id="categoryFilter" aria-label="Category"><option value="">All categories</option><option>Products</option><option>Businesses</option><option>Services</option><option>Jobs</option><option>Events</option><option>Offers</option><option>Opportunities</option><option>Other</option></select>
+ <input id="locationFilter" type="search" placeholder="Location" aria-label="Location"><button class="btn btn-primary" id="searchBtn">Search</button></div>
+</section>
+<section class="section categories" id="categories"><div class="section-head"><div><span class="eyebrow">EXPLORE THE HUB</span><h2>Browse by category</h2></div><a href="#feed" class="text-link">See latest posts ↗</a></div>
+ <div class="category-list">
+ <button data-category="Businesses"><span>▦</span><b>Businesses</b><small>Discover local businesses</small></button>
+ <button data-category="Products"><span>◇</span><b>Products</b><small>Things to buy</small></button>
+ <button data-category="Services"><span>✳</span><b>Services</b><small>Skilled providers</small></button>
+ <button data-category="Jobs"><span>▤</span><b>Jobs</b><small>Career opportunities</small></button>
+ <button data-category="Events"><span>◷</span><b>Events</b><small>What's happening</small></button>
+ <button data-category="Offers"><span>％</span><b>Offers</b><small>Deals and promotions</small></button>
+ </div>
+</section>
+<section class="section feed" id="feed"><div class="section-head feed-head"><div><span class="eyebrow">FRESH FROM THE COMMUNITY</span><h2>Latest posts</h2><p>New advertisements appear first.</p></div><span class="live-indicator"><i></i> COMMUNITY FEED</span></div>
+ <div id="listingGrid" class="listing-grid" aria-live="polite"></div><div id="emptyState" class="empty-state hidden"><span>⌕</span><h3>No posts found</h3><p>Try a different search or be the first to share something.</p></div>
+ <div class="load-more-wrap"><button id="loadMoreBtn" class="btn btn-outline hidden">Load more</button></div>
+</section>
+<section class="jobs-banner" id="jobs"><div><span class="eyebrow">CAREER OPPORTUNITIES</span><h2>Find your next opportunity.</h2><p>Explore vacancies and opportunities shared by employers.</p></div><button class="btn btn-light" id="jobsBtn">Explore jobs ↗</button></section>
+</main>
+<footer><div><a class="brand footer-brand" href="/"><span class="brand-icon">W</span><span><b>Wrytole</b> Business Hub<small>Discover · Advertise · Connect</small></span></a><p>A public platform connecting businesses, customers and opportunities.</p></div><div class="footer-links"><a href="#feed">Explore</a><a href="#categories">Categories</a><a href="#jobs">Jobs</a><a href="/privacy.html">Privacy</a><a href="mailto:support@wrytole.com">Contact</a></div><small>© <span id="year"></span> Wrytole Business Hub · Built by Wrytole Management</small></footer>
+
+<!-- Mobile floating navigation with a central create action -->
+<nav class="mobile-dock" aria-label="Main navigation">
+ <a href="/" class="dock-link active"><span>⌂</span><small>Home</small></a>
+ <a href="#feed" class="dock-link"><span>⌕</span><small>Explore</small></a>
+ <button id="dockPost" class="dock-create" aria-label="Create a post"><span>＋</span></button>
+ <button id="dockAccount" class="dock-link"><span>♙</span><small>Account</small></button>
+ <a href="#categories" class="dock-link"><span>▦</span><small>Categories</small></a>
+</nav>
+
+<div class="modal-backdrop hidden" id="authModal"><section class="modal auth-modal" role="dialog" aria-modal="true" aria-labelledby="authTitle"><button class="close-modal" data-close>×</button><span class="eyebrow">YOUR ACCOUNT</span><h2 id="authTitle">Welcome back</h2><p id="authSubtitle" class="muted">Sign in to manage your posts.</p><div class="auth-tabs"><button data-auth="login" class="active">Log in</button><button data-auth="register">Create account</button></div>
+<form id="authForm"><label id="nameWrap" class="hidden">Full name<input id="authName" autocomplete="name" maxlength="100" placeholder="Your name"></label><label>Email address<input id="authEmail" type="email" required autocomplete="email" placeholder="you@example.com"></label><label>Password<input id="authPassword" type="password" required minlength="10" autocomplete="current-password" placeholder="At least 10 characters"></label><button class="btn btn-primary btn-block" id="authSubmit">Log in</button></form><p id="authMessage" class="form-message" role="status"></p></section></div>
+
+<div class="modal-backdrop hidden" id="postModal"><section class="modal post-modal" role="dialog" aria-modal="true" aria-labelledby="postTitle"><button class="close-modal" data-close>×</button><span class="eyebrow">SHARE WITH THE COMMUNITY</span><h2 id="postTitle">Create a post</h2><p class="muted">Your post will be visible publicly after publishing. Each advertisement lasts one year.</p>
+<form id="postForm">
+ <label>Post title *<input id="adTitle" required maxlength="120" placeholder="What are you advertising?"></label>
+ <div class="form-row"><label>Category *<select id="adCategory" required><option value="">Choose category</option><option>Products</option><option>Businesses</option><option>Services</option><option>Jobs</option><option>Events</option><option>Offers</option><option>Opportunities</option><option>Other</option></select></label><label>Price (UGX)<input id="adPrice" type="number" min="0" placeholder="Optional"></label></div>
+ <div class="form-row"><label>Business / advertiser name *<input id="adBusiness" required maxlength="120" placeholder="Name displayed publicly"></label><label>Location *<input id="adLocation" required maxlength="120" placeholder="e.g. Kampala, Uganda"></label></div>
+ <div class="form-row"><label>Phone number<input id="adPhone" type="tel" placeholder="+256..."></label><label>WhatsApp number<input id="adWhatsapp" type="tel" placeholder="+256..."></label></div>
+ <label>Contact email<input id="adEmail" type="email" placeholder="contact@example.com"></label>
+ <label>External link (optional)<input id="adLink" type="url" placeholder="https://yourwebsite.com"><small>Links appear with an external arrow on the published post.</small></label>
+ <label>Description *<textarea id="adDescription" required rows="5" maxlength="8000" placeholder="Describe your product, business, service or opportunity..."></textarea></label>
+ <label>Photos and videos<input id="adFiles" type="file" accept="image/*,video/*" multiple><small>Images of common formats are accepted. Videos must be 30 seconds or shorter. Maximum 30 MB per file; up to 10 files per post.</small></label>
+ <div id="uploadPreview" class="upload-preview"></div>
+ <p class="expiry-note">⏳ Your advertisement expires one year after publication.</p>
+ <button class="btn btn-primary btn-block" id="publishBtn">Publish post ↗</button>
+</form><p id="postMessage" class="form-message" role="status"></p></section></div>
+
+<div class="modal-backdrop hidden" id="detailModal"><section class="modal detail-modal" role="dialog" aria-modal="true" aria-labelledby="detailTitle"><button class="close-modal" data-close>×</button><div id="detailContent"></div></section></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js" defer></script>
+</body></html>
